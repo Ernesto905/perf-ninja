@@ -2,7 +2,7 @@
 Huge thanks to Denis Bakhvalov for making this content available, as well as all Patrons and Lab authors (names linked below) who made it possible.
 
 # What is this repo
-My submissions for the perf-ninja labs. 
+Perf-ninja labs problems and my submissions. The latter of which exist in the "Submissions" branch. 
 
 Details [straight from the horse's mouth](https://github.com/dendibakh/perf-ninja):
 
