@@ -22,8 +22,9 @@ jobs:
     - name: Install dependencies 
       run: |
         sudo apt-get update
-        sudo apt-get install -y libbenchmark-dev
+        sudo apt-get install -y libbenchmark-dev libomp-dev
         python3 -m pip install scipy
+
 
     - name: Benchmark
       shell: bash
