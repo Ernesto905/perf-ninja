@@ -6,4 +6,5 @@ int solution(int *arr, int N) {
   for (int i = 0; i < N; i++) {
     res += arr[i];
   }
+  return res;
 }
