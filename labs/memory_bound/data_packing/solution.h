@@ -1,4 +1,5 @@
 #include <vector>
+#include <cstdint>
 
 // Assume those constants never change
 constexpr int N = 1000000;
@@ -7,14 +8,19 @@ constexpr int maxRandom = 100;
 
 // FIXME: this data structure can be reduced in size
 struct S {
-  int i;
-  long long l;
-  short s;
-  double d;
-  bool b;
+  float d;
+  uint16_t l  : 14;
+  uint8_t s   : 7;
+  uint8_t i   : 7;
+  bool b      : 1;
 
   bool operator<(const S &s) const { return this->i < s.i; }
 };
+
+// neat! 
+// template <int N> 
+// class TD;
+// TD<sizeof(S)> td;
 
 void init(std::vector<S> &arr);
 S create_entry(int first_value, int second_value);
