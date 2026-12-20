@@ -1,4 +1,5 @@
-name: Benchmark on Linux + Alderlake
+# This file has been edited to reflect the fact that this repo is a fork without access to perf-ninja runners
+name: Benchmark on Ubuntu
 
 on: [push]
 
@@ -7,11 +8,11 @@ env:
 
 jobs:
   build:
-    runs-on: [self-hosted, Linux, alderlake]
+    runs-on: ubuntu-latest
     timeout-minutes: 7
     
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
       with:
         fetch-depth: 0
 
