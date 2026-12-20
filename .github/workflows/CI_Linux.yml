@@ -5,6 +5,8 @@ on: [push]
 
 env:
   BUILD_TYPE: Release
+  CC: clang
+  CXX: clang++
   CXXFLAGS: "-include cstdint"
 
 jobs:
