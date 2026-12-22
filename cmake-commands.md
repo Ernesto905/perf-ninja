@@ -4,7 +4,7 @@ cmake --build build/release --config Release --parallel 8 --target all validateL
 
 # RelWithDebInfo 
 cmake -S . -B build/RelWithDebInfo -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS="-fno-omit-frame-pointer"
-cmake --build build/RelWithDebInfo --config RelWithDebInfo --parallel 8
+cmake --build build/RelWithDebInfo --config RelWithDebInfo --parallel 8 --target all validateLab benchmarkLab
 
 # Debug 
 cmake -S . -B build/debug -DCMAKE_BUILD_TYPE=Debug
