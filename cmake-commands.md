@@ -1,20 +1,11 @@
-# Run as Release (inside lab dir)
-cmake -E make_directory build 
-cd build 
-cmake -DCMAKE_BUILD_TYPE=Release .. 
-cmake --build . --config Release --parallel 8
-cmake --build . --target validateLab
-cmake --build . --target benchmarkLab
+# Release
+cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release
+cmake --build build/release --config Release --parallel 8 --target all validateLab benchmarkLab
 
+# RelWithDebInfo 
+cmake -S . -B build/RelWithDebInfo -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS="-fno-omit-frame-pointer"
+cmake --build build/RelWithDebInfo --config RelWithDebInfo --parallel 8
 
-# Run as Debug for perf (inside lab dir)
-cmake -E make_directory build 
-cd build 
-cmake -DCMAKE_BUILD_TYPE=Debug .. -DCMAKE_C_FLAGS="-g" -DCMAKE_CXX_FLAGS="-g"
-cmake --build . --config Debug --parallel 8
-cmake --build . --target validateLab
-cmake --build . --target benchmarkLab
-
-# Create perf report (inside build dir)
-perf record ./lab 
-perf report 
+# Debug 
+cmake -S . -B build/debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/debug --config Debug --parallel 8 --target all validateLab benchmarkLab
