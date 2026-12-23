@@ -26,9 +26,11 @@ void identity(Matrix &result) {
 void multiply(Matrix &result, const Matrix &a, const Matrix &b) {
   zero(result);
 
-  for (int i = 0; i < N; i++) {
-    for (int j = 0; j < N; j++) {
-      for (int k = 0; k < N; k++) {
+//  x = 1 * 7 + 2 * 9 + 3 * 11 = x_1 + x_2 + x_3 
+//  y = 1 * 8 + 2 * 10 + 3 * 12 = y_1 + y_2 + y_3
+  for (int i = 0; i < N; i++) {     // i result : Rows   || a : Rows  || b : ___
+    for (int k = 0; k < N; k++) { // k result : Entry  || a : Cols  || b : rows 
+      for (int j = 0; j < N; j++) {   // j result : Cols   || a : ___   || b : Cols 
         result[i][j] += a[i][k] * b[k][j];
       }
     }
